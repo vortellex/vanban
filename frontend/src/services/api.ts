@@ -1,10 +1,8 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
 
-const API_URL = 'http://localhost:5000/api';
-
 const apiClient = axios.create({
-  baseURL: API_URL,
+  baseURL: '/api',
 });
 
 apiClient.interceptors.request.use((config) => {
@@ -22,6 +20,11 @@ export const authAPI = {
     apiClient.post('/auth/login', { email, password }),
 };
 
+export const userAPI = {
+  searchByEmail: (email: string) =>
+    apiClient.get('/users/search', { params: { email } }),
+};
+
 export const projectAPI = {
   getProjects: () => apiClient.get('/projects'),
   createProject: (name: string, description: string) =>
@@ -36,7 +39,7 @@ export const taskAPI = {
   getProjectTasks: (projectId: string) => apiClient.get(`/tasks/project/${projectId}`),
   createTask: (data: any) => apiClient.post('/tasks', data),
   updateTask: (id: string, data: any) => apiClient.put(`/tasks/${id}`, data),
-  assignTask: (id: string, assigneeId: string) =>
+  assignTask: (id: string, assigneeId: string | null) =>
     apiClient.patch(`/tasks/${id}/assign`, { assigneeId }),
 };
 

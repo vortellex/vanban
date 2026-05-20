@@ -1,11 +1,10 @@
 import { io, Socket } from 'socket.io-client';
 
-const WS_URL = 'ws://localhost:5000';
-
 let socket: Socket | null = null;
 
 export const initWebSocket = (): Socket => {
-  socket = io(WS_URL, {
+  socket = io({
+    path: '/socket.io',
     reconnection: true,
     reconnectionDelay: 1000,
     reconnectionDelayMax: 5000,
@@ -14,10 +13,6 @@ export const initWebSocket = (): Socket => {
 
   socket.on('connect', () => {
     console.log('✅ WebSocket connected');
-  });
-
-  socket.on('disconnect', () => {
-    console.log('❌ WebSocket disconnected');
   });
 
   return socket;
@@ -31,17 +26,23 @@ export const getSocket = (): Socket => {
 };
 
 export const joinProject = (projectId: string) => {
-  const s = getSocket();
-  s.emit('join-project', projectId);
+  getSocket().emit('join-project', projectId);
 };
 
-export const subscribeToTaskUpdates = (callback: (data: any) => void) => {
+export const subscribeToProject = (handlers: {
+  onTaskChange?: (data: any) => void;
+  onComment?: (data: any) => void;
+  onMemberAdded?: (data: any) => void;
+}) => {
   const s = getSocket();
-  s.on('task-updated', callback);
-  s.on('task-created', callback);
-};
-
-export const subscribeToComments = (callback: (data: any) => void) => {
-  const s = getSocket();
-  s.on('comment-added', callback);
+  if (handlers.onTaskChange) {
+    s.off('task-updated').on('task-updated', handlers.onTaskChange);
+    s.off('task-created').on('task-created', handlers.onTaskChange);
+  }
+  if (handlers.onComment) {
+    s.off('comment-added').on('comment-added', handlers.onComment);
+  }
+  if (handlers.onMemberAdded) {
+    s.off('member-added').on('member-added', handlers.onMemberAdded);
+  }
 };

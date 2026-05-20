@@ -1,5 +1,6 @@
 import { DataSource } from 'typeorm';
 import dotenv from 'dotenv';
+import path from 'path';
 import { User } from '../models/User';
 import { Project } from '../models/Project';
 import { Task } from '../models/Task';
@@ -8,11 +9,22 @@ import { ProjectMember } from '../models/ProjectMember';
 
 dotenv.config();
 
-export const AppDataSource = new DataSource({
-  type: 'postgres',
-  url: process.env.DATABASE_URL || 'postgresql://vanban_user:vanban_password@localhost:5432/vanban',
-  synchronize: process.env.NODE_ENV === 'development',
-  logging: process.env.NODE_ENV === 'development',
-  entities: [User, Project, Task, Comment, ProjectMember],
-  migrations: ['src/migrations/**/*.ts']
-});
+const usePostgres = process.env.DATABASE_URL?.startsWith('postgresql');
+
+export const AppDataSource = new DataSource(
+  usePostgres
+    ? {
+        type: 'postgres',
+        url: process.env.DATABASE_URL,
+        synchronize: true,
+        logging: false,
+        entities: [User, Project, Task, Comment, ProjectMember],
+      }
+    : {
+        type: 'sqlite',
+        database: process.env.DATABASE_PATH || path.join(__dirname, '../../data/vanban.sqlite'),
+        synchronize: true,
+        logging: false,
+        entities: [User, Project, Task, Comment, ProjectMember],
+      }
+);

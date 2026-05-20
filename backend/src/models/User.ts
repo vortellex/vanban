@@ -7,35 +7,35 @@ import { ProjectMember } from './ProjectMember';
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ type: 'varchar', unique: true })
-  email: string;
+  email!: string;
 
   @Column({ type: 'varchar' })
-  username: string;
+  username!: string;
 
   @Column({ type: 'varchar' })
-  password: string;
+  password!: string;
 
   @Column({ type: 'varchar', nullable: true })
-  avatar: string;
+  avatar!: string;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 
   @OneToMany(() => Project, project => project.owner)
-  projects: Project[];
+  projects!: Project[];
 
   @OneToMany(() => Task, task => task.assignee)
-  assignedTasks: Task[];
+  assignedTasks!: Task[];
 
   @OneToMany(() => Comment, comment => comment.author)
-  comments: Comment[];
+  comments!: Comment[];
 
   @OneToMany(() => ProjectMember, member => member.user)
-  projectMemberships: ProjectMember[];
+  projectMemberships!: ProjectMember[];
 }

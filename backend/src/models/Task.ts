@@ -6,43 +6,43 @@ import { Comment } from './Comment';
 @Entity('tasks')
 export class Task {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ type: 'varchar' })
-  title: string;
+  title!: string;
 
   @Column({ type: 'text', nullable: true })
-  description: string;
+  description!: string;
 
   @Column({ type: 'varchar', default: 'todo' })
-  status: 'todo' | 'in-progress' | 'in-review' | 'done';
+  status!: 'todo' | 'in-progress' | 'in-review' | 'done';
 
   @Column({ type: 'varchar', default: 'medium' })
-  priority: 'low' | 'medium' | 'high' | 'urgent';
+  priority!: 'low' | 'medium' | 'high' | 'urgent';
 
-  @Column({ type: 'timestamp', nullable: true })
-  dueDate: Date;
+  @Column({ type: 'datetime', nullable: true })
+  dueDate!: Date;
 
   @ManyToOne(() => Project, project => project.tasks, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'projectId' })
-  project: Project;
+  project!: Project;
 
   @Column()
-  projectId: string;
+  projectId!: string;
 
   @ManyToOne(() => User, user => user.assignedTasks, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'assigneeId' })
-  assignee: User | null;
+  assignee!: User | null;
 
   @Column({ nullable: true })
-  assigneeId: string | null;
+  assigneeId!: string | null;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 
   @OneToMany(() => Comment, comment => comment.task, { cascade: true })
-  comments: Comment[];
+  comments!: Comment[];
 }

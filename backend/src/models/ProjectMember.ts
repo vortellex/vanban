@@ -5,25 +5,25 @@ import { User } from './User';
 @Entity('project_members')
 export class ProjectMember {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @ManyToOne(() => Project, project => project.members, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'projectId' })
-  project: Project;
+  project!: Project;
 
   @Column()
-  projectId: string;
+  projectId!: string;
 
   @ManyToOne(() => User, user => user.projectMemberships, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user!: User;
 
   @Column()
-  userId: string;
+  userId!: string;
 
   @Column({ type: 'varchar', default: 'member' })
-  role: 'admin' | 'member' | 'viewer';
+  role!: 'admin' | 'member' | 'viewer';
 
   @CreateDateColumn()
-  joinedAt: Date;
+  joinedAt!: Date;
 }

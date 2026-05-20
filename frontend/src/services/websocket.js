@@ -1,0 +1,37 @@
+import { io } from 'socket.io-client';
+let socket = null;
+export const initWebSocket = () => {
+    socket = io({
+        path: '/socket.io',
+        reconnection: true,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000,
+        reconnectionAttempts: 5,
+    });
+    socket.on('connect', () => {
+        console.log('✅ WebSocket connected');
+    });
+    return socket;
+};
+export const getSocket = () => {
+    if (!socket) {
+        return initWebSocket();
+    }
+    return socket;
+};
+export const joinProject = (projectId) => {
+    getSocket().emit('join-project', projectId);
+};
+export const subscribeToProject = (handlers) => {
+    const s = getSocket();
+    if (handlers.onTaskChange) {
+        s.off('task-updated').on('task-updated', handlers.onTaskChange);
+        s.off('task-created').on('task-created', handlers.onTaskChange);
+    }
+    if (handlers.onComment) {
+        s.off('comment-added').on('comment-added', handlers.onComment);
+    }
+    if (handlers.onMemberAdded) {
+        s.off('member-added').on('member-added', handlers.onMemberAdded);
+    }
+};

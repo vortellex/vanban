@@ -11,11 +11,19 @@ interface Task {
   createdAt: string;
 }
 
+interface ProjectMember {
+  id: string;
+  userId: string;
+  role: string;
+  user?: { id: string; username: string; email: string };
+}
+
 interface Project {
   id: string;
   name: string;
   description: string;
   tasks: Task[];
+  members?: ProjectMember[];
   ownerId: string;
   createdAt: string;
 }

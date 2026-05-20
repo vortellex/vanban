@@ -6,33 +6,33 @@ import { ProjectMember } from './ProjectMember';
 @Entity('projects')
 export class Project {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ type: 'varchar' })
-  name: string;
+  name!: string;
 
   @Column({ type: 'text', nullable: true })
-  description: string;
+  description!: string;
 
   @Column({ type: 'varchar', default: 'active' })
-  status: 'active' | 'archived' | 'completed';
+  status!: 'active' | 'archived' | 'completed';
 
   @ManyToOne(() => User, user => user.projects, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'ownerId' })
-  owner: User;
+  owner!: User;
 
   @Column()
-  ownerId: string;
+  ownerId!: string;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 
   @OneToMany(() => Task, task => task.project, { cascade: true })
-  tasks: Task[];
+  tasks!: Task[];
 
   @OneToMany(() => ProjectMember, member => member.project, { cascade: true })
-  members: ProjectMember[];
+  members!: ProjectMember[];
 }

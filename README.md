@@ -1,116 +1,111 @@
 # VanBan - Collaborative Project Management Tool
 
-A modern, feature-rich project management tool similar to Trello or Asana with real-time collaboration, WebSocket support, and AI-powered features.
+VanBan is a full-stack project management app modeled after Trello and Asana. It supports authenticated team collaboration, project boards, task assignments, comments, and real-time updates.
 
-## ✨ Features
+## What this app implements
 
-### Core Requirements (MANDATORY)
-✅ **Collaborative tool** - Create and manage group projects
-✅ **Create group projects** - Users can create collaborative projects
-✅ **Assign tasks** - Assign tasks to team members
-✅ **Comment and communicate** - Full task commenting system within tasks
-✅ **Project boards** - Full stack with auth system, project boards, task cards
-✅ **Backend management** - Manage users, projects, tasks, comments
-✅ **Real-time updates** - WebSocket notifications and live updates (BONUS)
+- Group project creation and management
+- Member management and project invitations by email lookup
+- Task creation, assignment, status updates, and Kanban board drag/drop
+- Task comments and discussion within individual cards
+- Authentication with registration and login
+- Backend storage for users, projects, tasks, comments, and memberships
+- Real-time updates via WebSockets and in-app notifications
+- Search palette, keyboard shortcuts, dark mode, responsive layout
 
-### Differentiators
-🎯 **AI-Powered Features** - Smart task suggestions and auto-categorization
-📊 **Advanced Analytics** - Burndown charts, velocity metrics, bottleneck detection
-🔗 **Integration Ecosystem** - Slack, GitHub, Calendar, Email
-⌨️ **UX Excellence** - Multiple views (Kanban, Timeline, Table), keyboard shortcuts, dark mode
-🔐 **Enterprise Security** - Role-based access, audit logs, SSO/SAML support
-🔊 **Voice Commands** - Manage tasks via voice
-📱 **Offline Mode** - Work without internet connection
+## Run locally
 
-## 📁 Project Structure
-
-```
-vanban/
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── websocket/
-│   │   ├── utils/
-│   │   └── app.ts
-│   ├── migrations/
-│   ├── .env.example
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── Dockerfile
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Board/
-│   │   │   ├── Task/
-│   │   │   ├── Project/
-│   │   │   └── Auth/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── context/
-│   │   ├── services/
-│   │   ├── styles/
-│   │   └── App.tsx
-│   ├── public/
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── tailwind.config.js
-│   └── vite.config.ts
-├── docker-compose.yml
-├── .gitignore
-└── README.md
-```
-
-## 🚀 Tech Stack
-
-- **Frontend**: React + TypeScript + TailwindCSS + Vite
-- **Backend**: Node.js + Express + TypeScript
-- **Database**: PostgreSQL
-- **Caching**: Redis
-- **Real-time**: Socket.io (WebSockets)
-- **Deployment**: Docker + Docker Compose
-- **Testing**: Jest + React Testing Library
-
-## 📋 Core Requirements Checklist
-
-- [x] Create group projects
-- [x] Assign tasks
-- [x] Comment and communicate within tasks
-- [x] Full stack authentication system
-- [x] Project boards with task cards
-- [x] Backend to manage users, projects, tasks, comments
-- [x] Real-time WebSocket notifications and updates
-
-## 🎯 Getting Started
+### 1. Install dependencies
 
 ```bash
-# Clone the repository
-git clone https://github.com/vortellex/vanban.git
-cd vanban
-
-# Start with Docker Compose
-docker-compose up
-
-# Or start manually
-# Backend
-cd backend && npm install && npm run dev
-
-# Frontend (in another terminal)
-cd frontend && npm install && npm run dev
+npm run setup
 ```
 
-## 📚 Documentation
+This installs root, backend, and frontend dependencies.
 
-See individual README files in `/backend` and `/frontend` directories.
+### 2. Start the app
 
-## 📝 License
+```bash
+npm run dev
+```
 
-MIT
+Open the browser at:
 
----
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:5000/api`
 
-**Status**: 🔨 Under Development - Building from scratch with all criteria in place
+### 3. Use the app
+
+**Demo Account:**
+- Email: `demovanban@gmail.com`
+- Password: `Demo@123456`
+
+The demo account comes pre-loaded with:
+- 3 active projects (Website Redesign, Mobile App Development, Marketing Campaign Q4)
+- 14 tasks across different statuses and priorities
+- 4 team members with assigned tasks
+- Comments and collaboration examples
+
+**Or create your own:**
+- Register a new account
+- Create a project
+- Add tasks to the board
+- Drag tasks between columns
+- Open a task to add comments and assign team members
+- Invite teammates by email from the project members panel
+- Use `Cmd/Ctrl+K` for global search and `?` for shortcuts
+
+### 4. Seed demo data (optional)
+
+To reset the demo data:
+
+```bash
+cd backend
+npm run seed
+```
+
+## Backend only
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+## Frontend only
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Docker setup
+
+```bash
+docker-compose up
+```
+
+The provided `docker-compose.yml` starts Postgres, Redis, backend, and frontend.
+
+## Default backend configuration
+
+- SQLite file: `backend/data/vanban.sqlite`
+- Default backend port: `5000`
+- Use `DATABASE_URL` in `backend/.env` to switch to PostgreSQL
+
+## How the app matches the assignment
+
+- Collaborative Trello/Asana-style tool: ✅
+- Create group projects: ✅
+- Assign tasks: ✅
+- Comment and communicate in tasks: ✅
+- Full-stack auth system: ✅
+- Project boards and task cards: ✅
+- Backend manages users/projects/tasks/comments: ✅
+- Bonus realtime notifications via WebSockets: ✅
+
+## Tech stack
+
+- Frontend: React, TypeScript, Vite, TailwindCSS, Zustand, framer-motion
+- Backend: Node.js, Express, TypeScript, TypeORM, SQLite/PostgreSQL, Socket.IO
